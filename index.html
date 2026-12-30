@@ -92,6 +92,8 @@ nav a:hover{color:var(--ac)}
 .txt a{font-size:14px}.txt a:hover{color:var(--ac)}
 .house{position:absolute;right:1%;bottom:-46px;width:min(66%,960px);max-height:96%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 30px 28px rgba(0,0,0,var(--sombra)));transition:transform .9s}
 .slide:not(.on) .house{transform:translateX(50px)}
+.marca{position:absolute;right:max(24px,calc(50% - 590px));top:12%;height:clamp(84px,11vw,150px);width:auto;z-index:2}
+@media(min-width:821px) and (max-width:1340px){.ctl .count{margin-right:72px}}
 .floor{background:var(--chao);padding:58px 0 34px}
 .ctl{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .area{font-size:20px;white-space:nowrap}.area small{font-size:12px;color:var(--mu);margin-left:8px}@media(max-width:480px){.area small{display:block;margin:0}}
@@ -100,20 +102,23 @@ nav a:hover{color:var(--ac)}
 .dots button[aria-current=true]::before{background:transparent;border:2px solid var(--tx);width:10px;height:10px}
 .count{font-weight:600;font-size:30px}.count sup{font-size:13px}
 @media(max-width:820px){.hero{min-height:0}.stage{min-height:0;display:grid}.slide{position:static;grid-area:1/1;display:flex;flex-direction:column}
- .txt{position:static;padding:16px 24px 26px}.txt h1{margin:12px 0 18px}.house{position:relative;right:auto;bottom:-30px;width:108%;max-width:108%;margin-left:-4%;z-index:1}}
+ .txt{position:static;padding:16px 24px 26px}.txt h1{margin:12px 0 18px}.slide{position:relative}.marca{top:44px;right:28px}.house{position:relative;right:auto;bottom:-30px;width:108%;max-width:108%;margin-left:-4%;z-index:1}}
 </style>
 <section class="hero" aria-label="Projetos em destaque">
   <div class="stage">
     <div class="slide on" data-area="182,7">
       <div class="txt"><small>01 — Vila dos Corais</small><h1>Casa<br>Corais</h1><a href="#casa">Ver projeto &nbsp;▸</a></div>
+      <img class="marca" src="img/coral-casa-rosa.png" alt="Símbolo Casa Corais">
       <img class="house" src="img/casa.webp" alt="Casa Corais: casa de madeira com varanda e telhado de quatro águas">
     </div>
     <div class="slide" data-area="182,7">
       <div class="txt"><small>02 — Quatro suítes independentes</small><h1>Chalés<br>Corais</h1><a href="#chales">Ver projeto &nbsp;▸</a></div>
+      <img class="marca" src="img/coral-chales-rosa.png" alt="Símbolo Chalés Corais">
       <img class="house" src="img/chales.webp" alt="Chalés Corais: bloco de chalés de madeira com varandas e escadas">
     </div>
     <div class="slide" data-area="182,7">
       <div class="txt"><small>03 — Dois flats geminados</small><h1>Flats<br>Corais</h1><a href="#flats">Ver projeto &nbsp;▸</a></div>
+      <img class="marca" src="img/coral-flats-rosa.png" alt="Símbolo Flats Corais">
       <img class="house" src="img/flats.webp" alt="Flats Corais: dois flats de madeira lado a lado">
     </div>
   </div>
