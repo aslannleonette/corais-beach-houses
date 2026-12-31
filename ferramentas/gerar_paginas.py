@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as páginas /casa-corais/, /chales-corais/, /flats-corais/ e /litoral/ a partir do index.html
+"""Gera todas as subpáginas, sitemap.xml e robots.txt a partir do index.html
 (mesmo CSS, cabeçalho, rodapé e galeria). Rodar de novo sempre que o index.html mudar:
     python3 ferramentas/gerar_paginas.py
 O conteúdo do Litoral fica em ferramentas/litoral.html."""
@@ -39,6 +39,17 @@ def raiz(h):
 
 VOLTA = ('<a class="volta w" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>')
 
+ALT = json.loads((R / 'ferramentas' / 'alts.json').read_text(encoding='utf-8'))
+
+def alts(doc):
+    """alt descritivo em todas as fotos (ferramentas/alts.json)."""
+    def troca(m):
+        n = re.search(r'src="/?img/([\w-]+)\.webp"', m.group(0))
+        if n and n.group(1) in ALT:
+            return re.sub(r'alt="[^"]*"', lambda _: f'alt="{ALT[n.group(1)]}"', m.group(0))
+        return m.group(0)
+    return re.sub(r'<img [^>]*>', troca, doc)
+
 def pagina(pasta, titulo, desc, capa, corpo, gal, zap, credito=''):
     url = f'{SITE}/{pasta}/'
     t, d = html.escape(titulo, True), html.escape(desc, True)
@@ -64,7 +75,7 @@ def pagina(pasta, titulo, desc, capa, corpo, gal, zap, credito=''):
 {FONTE}
 {TEMA}
 {ESTILOS}
-<style>.pg-casa .tit h1{{font-size:clamp(38px,6vw,76px)}}.ficha{{margin-top:34px}}.ficha li{{list-style:none}}.capa-pg img{{display:block}}.bloco h2{{font-size:clamp(26px,3.6vw,40px);margin:54px 0 0}}.bloco>p{{color:var(--mu);max-width:65ch;margin-top:18px}}.fotos .plan{{grid-column:1/-1;margin-top:24px}}.fotos .plan img{{aspect-ratio:auto;object-fit:contain;max-height:820px}}.fim .btn{{margin-top:22px}}footer .credito{{width:100%;font-size:11px;line-height:1.7}}@media(max-width:700px){{.facts div{{padding:16px 8px 16px 0}}.facts b{{font-size:23px}}}}</style>
+<style>.pg-casa .tit h1{{font-size:clamp(38px,6vw,76px)}}.ficha{{margin-top:34px}}.ficha li{{list-style:none}}.capa-pg img{{display:block}}.bloco h2{{font-size:clamp(26px,3.6vw,40px);margin:54px 0 0}}.bloco>p{{color:var(--mu);max-width:65ch;margin-top:18px}}.fotos .plan{{grid-column:1/-1;margin-top:24px}}.fotos .plan img{{aspect-ratio:auto;object-fit:contain;max-height:820px}}.fim .btn{{margin-top:22px}}.mais a{{color:var(--ac);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 18px 6px 0}}footer .credito{{width:100%;font-size:11px;line-height:1.7}}@media(max-width:700px){{.facts div{{padding:16px 8px 16px 0}}.facts b{{font-size:23px}}}}</style>
 </head>
 <body class="pg-casa">
 {cab}
@@ -85,6 +96,7 @@ const GAL={json.dumps(gal, ensure_ascii=False)};
 </body>
 </html>
 '''
+    doc = alts(doc)
     (R / pasta).mkdir(exist_ok=True)
     (R / pasta / 'index.html').write_text(doc, encoding='utf-8')
 
@@ -103,6 +115,7 @@ def casa(pasta, chave, nome, titulo, desc, capa, texto, ficha, fotos, planta, al
 <h2>Ficha técnica</h2></div>
 <div class="w ficha"><div class="facts">{fatos}</div></div>
 <div class="w bloco"><h2>Galeria</h2><div class="fotos">{figs}</div></div>
+<div class="w bloco"><p class="mais"><a href="/como-funciona/">Como funciona, do projeto à entrega ▸</a><a href="/perguntas-frequentes/">Perguntas frequentes ▸</a></p></div>
 <div class="w fim"><p>Tem interesse em conhecer o nosso estilo? Vem falar com a Corais.</p><a class="btn" href="{ZAP}{zap}" target="_blank" rel="noopener"><img src="/img/coral-sub-branco.png" alt="">Falar no WhatsApp</a></div>'''
     pagina(pasta, titulo, desc, capa, corpo, {chave: [nome, itens]}, zap)
 
@@ -145,8 +158,12 @@ pagina('litoral', 'O Litoral — São Miguel do Gostoso, Touros e Rio do Fogo | 
        'Ol%C3%A1!%20Quero%20conhecer%20as%20casas%20Corais.',
        credito='Fotos do litoral: Allysson Sousa (CC BY 4.0), Otávio Nogueira (CC BY 2.0), Jcornelius (CC BY-SA 4.0), Vitoria Tavares (CC BY-SA 4.0), Patricialaraia (CC BY-SA 4.0), Fabiogurgelamaral (CC BY-SA 3.0), Molina.73 (CC BY-SA 4.0), Rosanetur (CC BY 2.0), JOPLFM (CC BY-SA 4.0), Túllio F (CC BY-SA 4.0) e Carla Belke (CC BY-SA 4.0), via Wikimedia Commons. Foto dos Parrachos: Aslann Leonette.')
 
-urls = [('', '1.0', True), ('casa-corais/', '0.9', False), ('chales-corais/', '0.9', False), ('flats-corais/', '0.9', False), ('litoral/', '0.8', False)]
+exec((R / 'ferramentas' / 'extras.py').read_text(encoding='utf-8'))
+
+urls = [('', '1.0', True), ('casa-corais/', '0.9', False), ('chales-corais/', '0.9', False), ('flats-corais/', '0.9', False), ('litoral/', '0.8', False),
+        ('como-funciona/', '0.8', False), ('perguntas-frequentes/', '0.7', False), ('sao-miguel-do-gostoso/', '0.8', False), ('touros/', '0.8', False), ('rio-do-fogo/', '0.8', False)]
 (R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{SITE}/{p}</loc>' + ('<changefreq>weekly</changefreq>' if w else '') + f'<priority>{pr}</priority></url>\n' for p, pr, w in urls) + '</urlset>\n', encoding='utf-8')
 (R / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
+(R / 'index.html').write_text(alts(S), encoding='utf-8')
 print('ok')
