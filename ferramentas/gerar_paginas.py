@@ -107,7 +107,7 @@ def casa(pasta, chave, nome, titulo, desc, capa, texto, ficha, fotos, planta, al
         f'<button type="button" data-g="{chave}" data-i="{i}" aria-label="Ampliar: {a}"><img src="/img/{n}.webp" alt="{a}" loading="lazy"><span>{a}</span></button>'
         for i, (n, a) in enumerate(fotos))
     figs += (f'<button type="button" class="plan" data-g="{chave}" data-i="{len(fotos)}" aria-label="Ampliar: Planta baixa">'
-             f'<img src="/img/{planta}.svg" alt="{alt_planta}" loading="lazy"><span>Planta baixa</span></button>')
+             f'<img src="/plantas/{planta}.svg" alt="{alt_planta}" loading="lazy"><span>Planta baixa</span></button>')
     fatos = ''.join(f'<div><b>{b}</b><span>{s}</span></div>' for b, s in ficha)
     zap = 'Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20' + {'casa': 'a%20Casa%20Corais.', 'chales': 'os%20Chal%C3%A9s%20Corais.', 'flats': 'os%20Flats%20Corais.'}[chave]
     corpo = f'''<div class="w tit"><h1>{nome} <img class="coral selo-t" src="/img/coral-{chave}-rosa.png" alt=""></h1></div>

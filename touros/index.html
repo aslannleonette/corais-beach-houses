@@ -215,11 +215,11 @@ function rot(){const c=R.dataset.tema==='claro';bt.innerHTML=c?'<svg viewBox="0 
 bt.onclick=()=>{const c=R.dataset.tema!=='claro';if(c)R.dataset.tema='claro';else delete R.dataset.tema;try{localStorage.setItem('tema',c?'claro':'escuro')}catch(e){}rot()};rot();
 const D=document.getElementById('g'),M=document.getElementById('gm'),TH=document.getElementById('gth');let L=[],q=0;
 function ver(k){q=(k+L.length)%L.length;const[n,a,v]=L[q];const e=document.createElement(v?'video':'img');
-  if(v){e.src=`/img/${n}.mp4`;e.poster=`/img/${n}.webp`;e.controls=e.muted=e.loop=e.autoplay=e.playsInline=true}else{e.src=`/img/${n}.${n.endsWith('planta')?'svg':'webp'}`;e.alt=a}
+  if(v){e.src=`/img/${n}.mp4`;e.poster=`/img/${n}.webp`;e.controls=e.muted=e.loop=e.autoplay=e.playsInline=true}else{e.src=n.endsWith('planta')?`/plantas/${n}.svg`:`/img/${n}.webp`;e.alt=a}
   M.replaceChildren(e);document.getElementById('gl').textContent=a;document.getElementById('gc').textContent=`${q+1} / ${L.length}`;
   [...TH.children].forEach((b,j)=>{b.setAttribute('aria-current',j===q);if(j===q)TH.scrollLeft=b.offsetLeft-TH.clientWidth/2+46})}
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const[nome,itens]=GAL[b.dataset.g];L=itens;document.getElementById('gn').textContent=nome;
-  TH.replaceChildren(...L.map(([n,a,v],j)=>{const t=document.createElement('button');t.type='button';t.setAttribute('aria-label',a);t.innerHTML=`<img src="/img/${n}.${n.endsWith('planta')?'svg':'webp'}" alt="" loading="lazy">`+(v?'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>':'');t.onclick=()=>ver(j);return t}));
+  TH.replaceChildren(...L.map(([n,a,v],j)=>{const t=document.createElement('button');t.type='button';t.setAttribute('aria-label',a);t.innerHTML=`<img src="${n.endsWith('planta')?`/plantas/${n}.svg`:`/img/${n}.webp`}" alt="" loading="lazy">`+(v?'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>':'');t.onclick=()=>ver(j);return t}));
   D.showModal();ver(+b.dataset.i||0)});
 document.getElementById('gx').onclick=()=>D.close();D.onclose=()=>M.replaceChildren();
 document.getElementById('gp').onclick=()=>ver(q-1);document.getElementById('gq').onclick=()=>ver(q+1);
