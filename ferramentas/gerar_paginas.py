@@ -91,7 +91,8 @@ def pagina(pasta, titulo, desc, capa, corpo, gal, zap, credito=''):
 const GAL={json.dumps(gal, ensure_ascii=False)};
 {JS_GAL}const tp=document.querySelector('.topo');addEventListener('scroll',()=>tp.hidden=scrollY<700,{{passive:true}});
 </script>
-<script src="/i18n.js"></script>
+<script src="/i18n-paginas.js"></script>
+<script src="/i18n.js?v=2"></script>
 {MENU}
 </body>
 </html>

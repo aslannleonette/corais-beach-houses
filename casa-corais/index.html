@@ -234,7 +234,8 @@ let gx=null;M.addEventListener('touchstart',e=>gx=e.touches[0].clientX,{passive:
 M.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-gx;if(Math.abs(d)>50)ver(q+(d<0?1:-1))});
 const tp=document.querySelector('.topo');addEventListener('scroll',()=>tp.hidden=scrollY<700,{passive:true});
 </script>
-<script src="/i18n.js"></script>
+<script src="/i18n-paginas.js"></script>
+<script src="/i18n.js?v=2"></script>
 <script>(()=>{const b=document.getElementById('menu'),m=document.getElementById('mn');
 const abre=v=>{m.classList.toggle('aberto',v);b.setAttribute('aria-expanded',v)};
 b.onclick=()=>{const l=document.getElementById('langs');if(l)l.hidden=true;abre(!m.classList.contains('aberto'))};
