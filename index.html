@@ -337,5 +337,14 @@ const abre=v=>{m.classList.toggle('aberto',v);b.setAttribute('aria-expanded',v)}
 b.onclick=()=>{const l=document.getElementById('langs');if(l)l.hidden=true;abre(!m.classList.contains('aberto'))};
 addEventListener('click',e=>{if(!b.contains(e.target)&&(!m.contains(e.target)||e.target.closest('a')))abre(false)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});addEventListener('hashchange',()=>abre(false))})()</script>
+<style>/* barra superior fixa */
+html{overflow-x:clip}
+header{position:sticky!important;top:0;z-index:40;padding:16px 0}
+header::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:var(--bg);border-bottom:1px solid var(--ln);z-index:-1}
+main [id],main section,#contato,#casas{scroll-margin-top:88px}
+@media(max-width:600px){header.w{padding-top:14px;padding-bottom:14px;gap:0;min-height:64px;justify-content:center}
+header #menu,header #tema,header nav .idm{top:14px}
+header .mn{margin-top:0;top:100%;max-height:calc(100svh - 90px);overflow-y:auto}
+main [id],main section,#contato,#casas{scroll-margin-top:68px}}</style>
 </body>
 </html>
