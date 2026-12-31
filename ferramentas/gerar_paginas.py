@@ -129,7 +129,7 @@ casa('casa-corais', 'casa', 'Casa Corais',
       ('3', 'quartos (suíte master, suíte e quarto)'), ('Eucalipto', 'sobre palafitas')],
      [('fachada', 'Fachada frontal'), ('externa', 'Casa entre coqueiros'), ('sala', 'Cozinha e sala'), ('suite', 'Suíte master'),
       ('quarto', 'Quarto de casal'), ('banho', 'Banheiro'), ('varanda', 'Varanda com rede'), ('aerea', 'Vista aérea'), ('noite', 'Casa à noite')],
-     'casa-planta', 'Planta baixa da Casa Corais')
+     'casa-planta-v2', 'Planta baixa da Casa Corais')
 
 casa('chales-corais', 'chales', 'Chalés Corais',
      'Chalés Corais — 4 chalés com suíte, closet e varanda | Corais Beach Houses',
@@ -137,7 +137,7 @@ casa('chales-corais', 'chales', 'Chalés Corais',
      'chales-foto',
      'Quatro chalés reunidos em um só bloco. Cada um tem suíte, closet, banheiro e varanda com escada própria. Casas de madeira sob medida no litoral do Rio Grande do Norte.',
      [('4', 'chalés com suíte'), ('182,7 m²', 'módulo'), ('113,1 m²', 'área interna total'), ('69,6 m²', 'varandas')],
-     [('chales-foto', 'Frente'), ('chales-fundos', 'Lateral')], 'chales-planta', 'Planta baixa dos Chalés')
+     [('chales-foto', 'Frente'), ('chales-fundos', 'Lateral')], 'chales-planta-v2', 'Planta baixa dos Chalés')
 
 casa('flats-corais', 'flats', 'Flats Corais',
      'Flats Corais — 2 flats geminados com 2 suítes | Corais Beach Houses',
@@ -145,7 +145,7 @@ casa('flats-corais', 'flats', 'Flats Corais',
      'flats-foto',
      'Dois flats geminados, cada um com 2 suítes, sala com cozinha e a própria varanda. Para morar, veranear ou investir no litoral do Rio Grande do Norte.',
      [('2', 'flats geminados'), ('2', 'suítes em cada flat'), ('182,7 m²', 'módulo'), ('147,5 m²', 'área interna'), ('35,2 m²', 'varandas')],
-     [('flats-foto', 'Frente'), ('flats-fundos', 'Fundos')], 'flats-planta', 'Planta baixa dos Flats')
+     [('flats-foto', 'Frente'), ('flats-fundos', 'Fundos')], 'flats-planta-v2', 'Planta baixa dos Flats')
 
 LIT = (R / 'ferramentas' / 'litoral.html').read_text(encoding='utf-8')
 GAL_HOME = json.loads(um(r'const GAL=(\{.*?\});\n').split('=', 1)[1].rstrip().rstrip(';'))
