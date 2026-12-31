@@ -191,7 +191,7 @@ nav a:hover{color:var(--ac)}
   <button type="button" class="capa" data-g="casa" aria-label="Abrir galeria: Casa Corais"><img src="img/fachada.webp" alt="Fachada frontal da Casa Corais, casa de madeira no litoral do RN" loading="lazy"><img class="selo" src="img/coral-casa-branco.png" alt=""></button>
   <button type="button" class="abrir" data-g="casa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>Ver galeria <small>12 fotos e 5 vídeos</small></button>
   <div class="gal">
-    <button class="full plan"><img src="img/casa-planta-v2.webp" alt="Planta baixa da Casa Corais" loading="lazy"></button>
+    <button class="full plan"><img src="img/casa-planta.svg" alt="Planta baixa da Casa Corais" loading="lazy"></button>
   </div>
   
 </section>
@@ -202,7 +202,7 @@ nav a:hover{color:var(--ac)}
   <button type="button" class="capa" data-g="chales" aria-label="Abrir galeria: Chalés Corais"><img src="img/chales-foto.webp" alt="Frente dos Chalés Corais, casas de madeira com varanda" loading="lazy"><img class="selo" src="img/coral-chales-branco.png" alt=""></button>
   <button type="button" class="abrir" data-g="chales"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>Ver galeria <small>2 fotos</small></button>
   <div class="gal">
-    <button class="full plan"><img src="img/chales-planta-v2.webp" alt="Planta baixa dos Chalés Corais" loading="lazy"></button>
+    <button class="full plan"><img src="img/chales-planta.svg" alt="Planta baixa dos Chalés Corais" loading="lazy"></button>
   </div>
 </section>
 
@@ -212,7 +212,7 @@ nav a:hover{color:var(--ac)}
   <button type="button" class="capa" data-g="flats" aria-label="Abrir galeria: Flats Corais"><img src="img/flats-foto.webp" alt="Frente dos Flats Corais, flats de madeira geminados" loading="lazy"><img class="selo" src="img/coral-flats-branco.png" alt=""></button>
   <button type="button" class="abrir" data-g="flats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>Ver galeria <small>2 fotos</small></button>
   <div class="gal">
-    <button class="full plan"><img src="img/flats-planta-v2.webp" alt="Planta baixa dos Flats Corais" loading="lazy"></button>
+    <button class="full plan"><img src="img/flats-planta.svg" alt="Planta baixa dos Flats Corais" loading="lazy"></button>
   </div>
 </section>
 
@@ -310,11 +310,11 @@ function rot(){const c=R.dataset.tema==='claro';bt.innerHTML=c?'<svg viewBox="0 
 bt.onclick=()=>{const c=R.dataset.tema!=='claro';if(c)R.dataset.tema='claro';else delete R.dataset.tema;try{localStorage.setItem('tema',c?'claro':'escuro')}catch(e){}rot()};rot();
 const D=document.getElementById('g'),M=document.getElementById('gm'),TH=document.getElementById('gth');let L=[],q=0;
 function ver(k){q=(k+L.length)%L.length;const[n,a,v]=L[q];const e=document.createElement(v?'video':'img');
-  if(v){e.src=`img/${n}.mp4`;e.poster=`img/${n}.webp`;e.controls=e.muted=e.loop=e.autoplay=e.playsInline=true}else{e.src=`img/${n}.webp`;e.alt=a}
+  if(v){e.src=`img/${n}.mp4`;e.poster=`img/${n}.webp`;e.controls=e.muted=e.loop=e.autoplay=e.playsInline=true}else{e.src=`img/${n}.${n.endsWith('planta')?'svg':'webp'}`;e.alt=a}
   M.replaceChildren(e);document.getElementById('gl').textContent=a;document.getElementById('gc').textContent=`${q+1} / ${L.length}`;
   [...TH.children].forEach((b,j)=>{b.setAttribute('aria-current',j===q);if(j===q)TH.scrollLeft=b.offsetLeft-TH.clientWidth/2+46})}
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const[nome,itens]=GAL[b.dataset.g];L=itens;document.getElementById('gn').textContent=nome;
-  TH.replaceChildren(...L.map(([n,a,v],j)=>{const t=document.createElement('button');t.type='button';t.setAttribute('aria-label',a);t.innerHTML=`<img src="img/${n}.webp" alt="" loading="lazy">`+(v?'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>':'');t.onclick=()=>ver(j);return t}));
+  TH.replaceChildren(...L.map(([n,a,v],j)=>{const t=document.createElement('button');t.type='button';t.setAttribute('aria-label',a);t.innerHTML=`<img src="img/${n}.${n.endsWith('planta')?'svg':'webp'}" alt="" loading="lazy">`+(v?'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>':'');t.onclick=()=>ver(j);return t}));
   D.showModal();ver(+b.dataset.i||0)});
 document.getElementById('gx').onclick=()=>D.close();D.onclose=()=>M.replaceChildren();
 document.getElementById('gp').onclick=()=>ver(q-1);document.getElementById('gq').onclick=()=>ver(q+1);
