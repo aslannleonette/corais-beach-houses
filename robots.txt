@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://corais.leonette.eng.br/sitemap.xml
