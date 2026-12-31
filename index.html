@@ -88,7 +88,7 @@ nav a:hover{color:var(--ac)}
 </style>
 <header class="w" id="inicio">
   <a class="logo" href="#inicio"><img src="img/simbolo.png" alt=""><div>CORAIS <i>•</i> <span>Beach Houses</span></div></a>
-  <nav><div class="mn"><a href="#corais">A Corais</a><a href="#casas">Casas</a><a href="#projetos">Projetos</a><a href="#litoral">Litoral</a><a href="#investimentos">Investimentos</a><a href="#contato">Contato</a></div><div class="idm" translate="no"><button id="lang" type="button" aria-label="Idioma / Language" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.500 3.500 5.500 3.500 9S14.500 18.500 12 21c-2.500-2.500-3.500-5.500-3.500-9S9.500 5.500 12 3z"/></svg></button><div id="langs" hidden></div></div><button id="tema" type="button"></button></nav>
+  <nav><div class="mn" id="mn"><a href="#corais">A Corais</a><a href="#casas">Casas</a><a href="#projetos">Projetos</a><a href="#litoral">Litoral</a><a href="#investimentos">Investimentos</a><a href="#contato">Contato</a></div><div class="idm" translate="no"><button id="lang" type="button" aria-label="Idioma / Language" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.500 3.500 5.500 3.500 9S14.500 18.500 12 21c-2.500-2.500-3.500-5.500-3.500-9S9.500 5.500 12 3z"/></svg></button><div id="langs" hidden></div></div><button id="tema" type="button"></button><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav>
 </header>
 
 <main id="home">
@@ -322,5 +322,19 @@ const tp=document.querySelector('.topo');addEventListener('scroll',()=>tp.hidden
 <script src="i18n.js"></script>
 <style>@media(max-width:600px){header .logo{font-size:13px;gap:8px;letter-spacing:.1em}header .logo img{width:34px;height:34px}header .logo span{font-size:13px;letter-spacing:0;display:inline}header .logo i{margin:0 1px}}
 @media(max-width:360px){header .logo{font-size:11px;gap:6px}header .logo img{width:28px;height:28px}header .logo span{font-size:11px}#tema,#lang{width:32px!important;height:32px!important}nav .idm{right:38px}}</style>
+<style>#menu{display:none}
+@media(max-width:600px){header{position:relative}
+#menu{display:grid;place-items:center;position:absolute;right:0;top:26px;width:36px;height:36px;border:1px solid var(--ln);border-radius:50%}
+#menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#menu[aria-expanded=true]{border-color:var(--ac);color:var(--ac)}
+header #tema{right:44px;width:36px;height:36px}header nav .idm{right:88px}header #langs{right:-88px}
+header nav{width:0;height:0}
+header .mn{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:6px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:13px;letter-spacing:.16em;margin-top:-12px}
+header .mn.aberto{display:block}header .mn a{display:block;padding:15px 0}header .mn a+a{border-top:1px solid var(--ln)}}
+@media(max-width:360px){header #menu{width:32px;height:32px}header #tema{right:38px}header nav .idm{right:76px}header #langs{right:-76px}header .logo{font-size:10px;gap:5px;letter-spacing:.06em}header .logo span{font-size:10px}}</style>
+<script>(()=>{const b=document.getElementById('menu'),m=document.getElementById('mn');
+const abre=v=>{m.classList.toggle('aberto',v);b.setAttribute('aria-expanded',v)};
+b.onclick=()=>{const l=document.getElementById('langs');if(l)l.hidden=true;abre(!m.classList.contains('aberto'))};
+addEventListener('click',e=>{if(!b.contains(e.target)&&(!m.contains(e.target)||e.target.closest('a')))abre(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});addEventListener('hashchange',()=>abre(false))})()</script>
 </body>
 </html>
