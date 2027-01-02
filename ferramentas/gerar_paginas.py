@@ -150,9 +150,11 @@ casa('flats-corais', 'flats', 'Flats Corais',
 LIT = (R / 'ferramentas' / 'litoral.html').read_text(encoding='utf-8')
 GAL_HOME = json.loads(um(r'const GAL=(\{.*?\});\n').split('=', 1)[1].rstrip().rstrip(';'))
 capa_lit = 'lit-tourinhos'
+exec((R / 'ferramentas' / 'onde_comer.py').read_text(encoding='utf-8'))
 corpo = LIT.replace('<h1>Litoral</h1>', '<h1>O Litoral</h1>').replace('src="img/', 'src="/img/')
 corpo = corpo.replace('</p></div><section class="cid w">',
     f'</p></div>\n<figure class="w capa-pg"><img src="/img/lit-parrachos.webp" alt="Parrachos" fetchpriority="high"></figure><section class="cid w">', 1)
+corpo = corpo.replace('<p class="w nota">', onde_comer('gostoso', 'maracajau', 'natal') + '<p class="w nota">', 1)
 pagina('litoral', 'O Litoral — São Miguel do Gostoso, Touros e Rio do Fogo | Corais Beach Houses',
        'Conheça o litoral onde ficam as casas Corais: São Miguel do Gostoso, Touros e Rio do Fogo, no Rio Grande do Norte. Praias, faróis, parrachos, lagoas e pores do sol.',
        'lit-parrachos', corpo, {k: GAL_HOME[k] for k in ('gostoso', 'touros', 'riofogo')},
