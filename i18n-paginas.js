@@ -1,5 +1,6 @@
 /* Traduções das páginas novas (mesmo formato do i18n.js). */
 window.I18N_PAGINAS=[
+["Onde comer e beber","Where to eat and drink","Dónde comer y beber","Où manger et boire","Essen und Trinken","Dove mangiare e bere","食事とお酒","餐饮推荐"],
 ["Onde comer no litoral","Where to eat on the coast","Dónde comer en el litoral","Où manger sur le littoral","Essen an der Küste","Dove mangiare sulla costa","海岸のグルメ","海岸美食"],
 ["Maracajaú e Parrachos (Maxaranguape)","Maracajaú and the reefs (Maxaranguape)","Maracajaú y Parrachos (Maxaranguape)","Maracajaú et les Parrachos (Maxaranguape)","Maracajaú und die Riffe (Maxaranguape)","Maracajaú e Parrachos (Maxaranguape)","マラカジャウとパラショス（マシャランガピ）","马拉卡雅乌与帕拉绍斯（马沙兰瓜皮）"],
 ["Natal e arredores","Natal and surroundings","Natal y alrededores","Natal et ses environs","Natal und Umgebung","Natal e dintorni","ナタールと周辺","纳塔尔及周边"],

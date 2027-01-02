@@ -1,28 +1,27 @@
-# Seção "Onde comer no litoral": só nome, frase e Instagram (executado por gerar_paginas.py).
-COMER = {
- 'gostoso': ('São Miguel do Gostoso', [
+# "Onde comer e beber" dentro de cada cidade: só nome, frase e link (executado por gerar_paginas.py).
+def _item(nome, frase, url, rotulo):
+    return (f'<li><h4 translate="no">{nome}</h4><p>{frase}</p>'
+            f'<a href="{url}" target="_blank" rel="noopener">{rotulo} ▸</a></li>')
+
+def _insta(nome, usuario, frase):
+    return _item(nome, frase, f'https://www.instagram.com/{usuario}/', 'Instagram')
+
+GOSTOSO = ''.join(_insta(*x) for x in [
   ('Gostoseria','gostoseria_saomiguel','Cozinha autoral no coração de Gostoso.'),
   ('Bar da Praia','bardapraia1','Pé na areia, de frente para o mar.'),
   ('Nauan Beach Club','nauanbeachclub','Beach club com piscina e clima de verão.'),
   ('Xêpa Drinks','xepadrinks','Drinks e noites animadas no jardim.'),
   ('Borabora Jerivá Restaurante e Bar','boraborajerivabar','Restaurante e bar em Gostoso.'),
   ('Baboon Restaurante','baboon_restaurante','Restaurante em São Miguel do Gostoso.'),
-  ('La Pepita','lapepita_smg','Restaurante em São Miguel do Gostoso.')]),
- 'maracajau': ('Maracajaú e Parrachos (Maxaranguape)', [
-  ('Portal de Maracajaú','portaldemaracajau','Restaurante e ponto de mergulho dos Parrachos.'),
-  ('Caçuá Beach Club','cacua_','Beach club em Maracajaú.'),
-  ('Buji Bar da Praia','bujibardapraia','Bar de praia em Maracajaú.')]),
- 'natal': ('Natal e arredores', [
-  ('Camarões','camaroesnatal','O clássico restaurante de frutos do mar de Natal.'),
-  ('Restaurante e Bar 21 Jenipabu','21jenipabu','Em frente à praia de Jenipabu.'),
-  ('Restaurante Mirante Jenipabu','mirantejenipabu','Vista panorâmica em Santa Rita/Extremoz.')]),
-}
+  ('La Pepita','lapepita_smg','Restaurante em São Miguel do Gostoso.')])
 
-def onde_comer(*chaves):
-    grupos = ''.join(
-        f'<h3>{COMER[c][0]}</h3><ul>' + ''.join(
-            f'<li><h4 translate="no">{n}</h4><p>{f}</p><a href="https://www.instagram.com/{u}/" target="_blank" rel="noopener" aria-label="Instagram de {n}">Instagram ▸</a></li>'
-            for n, u, f in COMER[c][1]) + '</ul>'
-        for c in chaves)
-    return ('<section class="cid w" id="onde-comer"><h2><img class="coral" src="/img/coral-casa-rosa.png" alt="">'
-            'Onde comer no litoral</h2>' + grupos + '</section>')
+# Guardados para depois, fora do site:
+# Maracajaú: Portal de Maracajaú @portaldemaracajau | Caçuá Beach Club @cacua_ | Buji Bar da Praia @bujibardapraia
+# Natal e arredores: Camarões @camaroesnatal | 21 Jenipabu @21jenipabu | Mirante Jenipabu @mirantejenipabu
+
+VOZINHO = _item('Restaurante do Vozinho', 'Em Perobas.',
+    'https://www.google.com/maps/search/?api=1&query=Restaurante+do+Vozinho+Touros+RN', 'Ver no mapa')
+
+def comer_bloco(itens):
+    return ('<div class="w bloco"><h2>Onde comer e beber</h2>'
+            f'<div class="cid" style="padding-bottom:0"><ul style="margin-top:24px">{itens}</ul></div></div>')

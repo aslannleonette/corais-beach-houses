@@ -154,7 +154,9 @@ exec((R / 'ferramentas' / 'onde_comer.py').read_text(encoding='utf-8'))
 corpo = LIT.replace('<h1>Litoral</h1>', '<h1>O Litoral</h1>').replace('src="img/', 'src="/img/')
 corpo = corpo.replace('</p></div><section class="cid w">',
     f'</p></div>\n<figure class="w capa-pg"><img src="/img/lit-parrachos.webp" alt="Parrachos" fetchpriority="high"></figure><section class="cid w">', 1)
-corpo = corpo.replace('<p class="w nota">', onde_comer('gostoso', 'maracajau', 'natal') + '<p class="w nota">', 1)
+corpo = re.sub(r'(<h3>Onde comer e passear à noite</h3><ul>.*?)</ul>', lambda m: m.group(1).replace('Onde comer e passear à noite', 'Onde comer e beber') + GOSTOSO + '</ul>', corpo, count=1, flags=re.S)
+corpo = corpo.replace('<h3>Onde comer</h3>', '<h3>Onde comer e beber</h3>', 1)
+assert 'gostoseria' in corpo
 pagina('litoral', 'O Litoral — São Miguel do Gostoso, Touros e Rio do Fogo | Corais Beach Houses',
        'Conheça o litoral onde ficam as casas Corais: São Miguel do Gostoso, Touros e Rio do Fogo, no Rio Grande do Norte. Praias, faróis, parrachos, lagoas e pores do sol.',
        'lit-parrachos', corpo, {k: GAL_HOME[k] for k in ('gostoso', 'touros', 'riofogo')},

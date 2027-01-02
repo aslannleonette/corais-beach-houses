@@ -43,7 +43,7 @@ pagina('perguntas-frequentes', 'Perguntas Frequentes — Casas de Madeira CORAIS
 
 DEST = [('sao-miguel-do-gostoso', 'São Miguel do Gostoso'), ('touros', 'Touros'), ('rio-do-fogo', 'Rio do Fogo')]
 
-COMER_DESTINO = {'sao-miguel-do-gostoso': 'gostoso', 'rio-do-fogo': 'maracajau'}
+COMER_DESTINO = {'sao-miguel-do-gostoso': GOSTOSO, 'touros': VOZINHO}
 
 def destino(pasta, nome, desc, sub, capa, fotos, itens):
     ch = pasta.replace('-', '')
@@ -52,7 +52,7 @@ def destino(pasta, nome, desc, sub, capa, fotos, itens):
     outros = ''.join(f'<a href="/{p}/">{n} ▸</a>' for p, n in DEST if p != pasta) + '<a href="/litoral/">O Litoral ▸</a>'
     corpo = (topo_pg(nome, sub, capa) + blocos(itens)
              + f'<div class="w bloco"><h2>Fotos</h2><div class="fotos">{figs}</div></div>'
-             + (onde_comer(COMER_DESTINO[pasta]) if pasta in COMER_DESTINO else '')
+             + (comer_bloco(COMER_DESTINO[pasta]) if pasta in COMER_DESTINO else '')
              + '<div class="w bloco"><h2>Sua casa aqui</h2><p>Conheça os modelos Corais e imagine a sua casa neste litoral.</p></div>' + cards()
              + f'<div class="w fim"><p class="mais">{outros}<a href="/como-funciona/">Como funciona ▸</a><a href="/perguntas-frequentes/">Perguntas frequentes ▸</a></p>{zapbtn(MSG)}</div>')
     pagina(pasta, f'{nome} — Casas de Praia | Corais Beach Houses', desc, capa, corpo, {ch: [nome, [list(f) for f in fotos]]}, MSG, credito=CRED)
